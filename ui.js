@@ -1,0 +1,30 @@
+
+
+export function displayCartes(data) {
+    const container = document.getElementById('liste-plantes')
+
+    data.forEach((card) => {
+        container.innerHTML+= `
+        <article class="bg-white border border-gray-200 rounded-2xl overflow-hidden">
+            <img class="w-full h-44 object-cover" src="${card.image}" alt="${card.name}">
+            <div class="p-4">
+                <p class="text-xs font-bold text-green-700">${card.category}</p>
+                <h3 class="text-xl font-semibold mt-2">${card.name}</h3>
+                <p class="italic text-gray-500 text-sm">${card.scientificName}</p>
+
+                <div class="flex gap-4 text-sm text-gray-500 mt-3">
+                    <p>${card.exposition}</p>
+                    <p>${card.quantity} unités</p>
+                </div>
+
+                <div class="flex justify-between border-t border-gray-200 mt-4 pt-3">
+                    <p class="text-sm text-gray-500">Prix unitaire</p>
+                    <p class="font-bold">${card.price} DH</p>
+                </div>
+            </div>
+        </article>
+        `
+    })
+
+     
+}

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <title>FloraDesk</title>
+    <script type="module" src="script.js" defer></script>
 </head>
 <body>
 <header class="bg-lime-700 flex items-center gap-3 shadow-xl px-3 sm:px-6">
@@ -24,20 +25,18 @@
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <div class="bg-yellow-100 border border-gray-200 rounded-2xl p-5 sm:p-6">
             <p class="text-sm text-gray-500">Références</p>
-            <p id="references" class="text-2xl sm:text-3xl font-bold"></p>
-            <p class="text-xs text-gray-400">0</p>
+            <p id="references" class="text-4xl text-gray-400">0</p>
         </div>
 
         <div class="bg-yellow-100 border border-gray-200 rounded-2xl p-5 sm:p-6">
             <p class="text-sm text-gray-500">Unités en stock</p>
-            <p id="unites" class="text-2xl sm:text-3xl font-bold"></p>
-            <p class="text-xs text-gray-400">0</p>
+            <p id="unites" class="text-4xl text-gray-400">0</p>
         </div>
 
-        <div class="bg-yellow-100 border border-gray-200 rounded-2xl p-5 sm:p-6 sm:col-span-2 lg:col-span-1">
+        <div class="bg-yellow-100 border border-gray-200 rounded-2xl p-5">
             <p class="text-sm text-gray-500">Valeur de l'inventaire</p>
-            <p id="valeur" class="text-2xl sm:text-3xl font-bold"></p>
-            <p class="text-xs text-gray-400">0</p>
+       
+            <p id="valeur" class="text-4xl text-gray-400">0</p>
         </div>
     </section>
 
@@ -95,8 +94,17 @@
         </div>
 
         
-        <div id="liste-plantes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6"></div>
+       
     </section>
+    <div id="liste-plantes" class="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-4 gap-4 mt-6">
+
+    
+    
+    
+   
+
+</div>
+
 
 </main>
 </body>
