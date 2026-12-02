@@ -18,7 +18,8 @@ export function displayCartes(data) {
                 </div>
 
                 <div class="flex justify-between border-t border-gray-200 mt-4 pt-3">
-                    <p class="text-sm text-gray-500">Prix unitaire</p>
+                    <button class ="border rounded bg-red-600 p-2"> Supprimer  </button>
+                    <button class ="border rounded bg-green-600 p-2 text-white"> Modifier  </button>
                     <p class="font-bold">${card.price} DH</p>
                 </div>
             </div>
