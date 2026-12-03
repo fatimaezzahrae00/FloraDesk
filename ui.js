@@ -16,11 +16,15 @@ export function displayCartes(data) {
                     <p>${card.exposition}</p>
                     <p>${card.quantity} unités</p>
                 </div>
-
-                <div class="flex justify-between border-t border-gray-200 mt-4 pt-3">
+                 <span class="${card.quantity <= 5 ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'} px-2 py-1 rounded-full text-xs font-semibold">${card.quantity <= 5 ? 'Stock critique' : 'En stock'}</span>
+                <div class ="flex justify-between border-t border-gray-200 mt-4 items-center">
+                <div class="flex gap-2  pt-3">
+                   
                     <button class ="border rounded bg-white hover:bg-red-800 p-2 w-25 text-black"> Supprimer  </button>
                     <button class ="border rounded bg-green-600 p-2 w-25 text-white"> Modifier  </button>
-                    <p class="font-bold">${card.price} DH</p>
+                    
+                </div>
+                <p class="font-bold">${card.price} DH</p>
                 </div>
             </div>
         </article>

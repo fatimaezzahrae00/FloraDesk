@@ -17,3 +17,19 @@ Consulter la météo en temps réel selon la ville sélectionnée.
 Afficher des indicateurs statistiques dynamiques.
 
 Améliorer la recherche et l'organisation des plantes.
+
+ fetch(url) : envoie une requête pour récupérer des données (ici data.json). Retourne une promesse .
+
+. .then() : s'exécute quand la promesse est terminée. Tout code qui utilise les données doit être placé dedans.
+
+. response.json() : transforme la réponse du serveur en objet JavaScript.
+
+. JSON.stringify() : transforme un objet ou tableau en texte JSON (sérialisation).
+
+. JSON.parse() : transforme un texte JSON en objet ou tableau (désérialisation).
+
+. Date.now() : donne un nombre unique basé sur l'heure. Sert d'id pour un nouveau produit.
+
+. Math.ceil() : arrondit vers le haut. Sert à calculer le nombre de pages : Math.ceil(total / parPage).
+
+. export : rend une fonction ou une variable utilisable dans un autre fichier.
