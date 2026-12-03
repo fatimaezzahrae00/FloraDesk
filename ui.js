@@ -2,7 +2,7 @@
 
 export function displayCartes(data) {
     const container = document.getElementById('liste-plantes')
-
+     container.innerHTML = '' 
     data.forEach((card) => {
         container.innerHTML+= `
         <article class="bg-white border border-gray-200 rounded-2xl overflow-hidden">
@@ -27,7 +27,7 @@ export function displayCartes(data) {
         `
     })
 
-     
+     document.getElementById('nombre-plantes').textContent = `${data.length} plantes` 
 }
 const hidden = document.getElementById('addChannel')
 const form = document.getElementById('form')

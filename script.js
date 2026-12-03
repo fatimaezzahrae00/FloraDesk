@@ -1,5 +1,6 @@
 import { getData } from "./api.js";
 import {displayCartes} from "./ui.js"
+import { inpSearch } from "./search.js"
 displayCartes(await getData())
 let plants = []
 plants = await getData()
@@ -15,4 +16,9 @@ function getTotalCategories(plants){
     document.getElementById("unites").textContent = total;
     document.getElementById("valeur").textContent = `${totalValue} DH`;
 }
-getTotalCategories(plants);
+
+
+
+getTotalCategories(plants)
+displayCartes(plants)
+inpSearch(plants)
