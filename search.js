@@ -9,3 +9,13 @@ export function inpSearch(plants) {
         displayCartes(result)
     })
 }
+export function filcat(plants) {
+    const categoryFilter = document.getElementById('categoryFilter')
+
+    categoryFilter.addEventListener('change', (e) => {
+        const result1 = plants.filter(p => {
+        return e.target.value === "all" || p.category === e.target.value
+        });
+          displayCartes(result1)
+    })
+}

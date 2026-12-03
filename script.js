@@ -1,6 +1,6 @@
 import { getData } from "./api.js";
 import {displayCartes} from "./ui.js"
-import { inpSearch } from "./search.js"
+import { inpSearch ,filcat} from "./search.js"
 displayCartes(await getData())
 let plants = []
 plants = await getData()
@@ -22,3 +22,4 @@ function getTotalCategories(plants){
 getTotalCategories(plants)
 displayCartes(plants)
 inpSearch(plants)
+filcat(plants)
