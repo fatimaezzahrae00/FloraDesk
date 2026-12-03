@@ -16,7 +16,7 @@
 
     
     <div class="flex sm:justify-end mb-6">
-        <button class="w-full sm:w-auto bg-lime-600 text-white font-semibold px-6 py-3 rounded-xl shadow-lg">
+        <button id="addChannel" class="w-full sm:w-auto bg-lime-600 text-white font-semibold px-6 py-3 rounded-xl shadow-lg">
            + Ajouter une plante
         </button>
     </div>
@@ -24,19 +24,19 @@
     
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <div class="bg-yellow-100 border border-gray-200 rounded-2xl p-5 sm:p-6">
-            <p class="text-sm text-gray-500">Références</p>
-            <p id="references" class="text-4xl text-gray-400">0</p>
+            <p class="text-m text-black">Références</p>
+            <p id="references" class="text-4xl text-black">0</p>
         </div>
 
         <div class="bg-yellow-100 border border-gray-200 rounded-2xl p-5 sm:p-6">
-            <p class="text-sm text-gray-500">Unités en stock</p>
-            <p id="unites" class="text-4xl text-gray-400">0</p>
+            <p class="text-m text-black">Unités en stock</p>
+            <p id="unites" class="text-4xl text-black">0</p>
         </div>
 
         <div class="bg-yellow-100 border border-gray-200 rounded-2xl p-5">
-            <p class="text-sm text-gray-500">Valeur de l'inventaire</p>
+            <p class="text-m text-black">Valeur de l'inventaire</p>
        
-            <p id="valeur" class="text-4xl text-gray-400">0</p>
+            <p id="valeur" class="text-4xl text-black">0</p>
         </div>
     </section>
 
@@ -81,15 +81,27 @@
 
         
         <div class="flex flex-col sm:flex-row gap-3">
-            <input type="text" placeholder="Rechercher par nom..."
+            <input id="filterInput" type="text" placeholder="Rechercher par nom..."
                 class="w-full sm:flex-1 bg-white border border-gray-200 rounded-xl px-4 py-3">
 
             <select class="w-full sm:w-auto bg-white border border-gray-200 rounded-xl px-4 py-3">
                 <option>Toutes les catégories</option>
+                <option value="Aromatique">Aromatique</option>
+                <option value="Plante d'intérieur">Plante d'intérieur</option>
+                <option value="Arbre fruitier">Arbre fruitier</option>
+                <option value="Succulente">Succulente</option>
+                <option value="Plante ornementale">Plante ornementale</option>
+        </select>
             </select>
 
             <select class="w-full sm:w-auto bg-white border border-gray-200 rounded-xl px-4 py-3">
                 <option>Nom : A à Z</option>
+                <option value= "nom-zd">Nom : Z à A</option>
+                <option value="price-c"> Prix : croissant </option>
+                <option value="price-d"> Prix : décroissant </option>
+                <option value="stock-c"> Stock: croissant </option>
+                <option value="stock-d"> Prix : décroissant </option>
+
             </select>
         </div>
 
@@ -104,7 +116,98 @@
    
 
 </div>
+<div id="form" class="hidden fixed inset-0 z-50 items-center justify-center bg-black/60 p-4">
 
+    <div class="w-full max-w-md rounded-2xl bg-yellow-100 p-6 shadow-2xl">
+
+        <div class="mb-6 flex items-center justify-between">
+            <h2 class="text-xl font-bold text-gray-800">
+                Ajouter une chaîne
+            </h2>
+          
+        </div>
+<form id="plant-form" class="space-y-4">
+
+    <div>
+        <label for="name" class="mb-1 block text-sm font-semibold text-gray-700">Nom</label>
+        <input id="name" name="name" type="text" required placeholder="Ex: Lithops Plante Caillou"
+            class="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-lime-600 focus:ring-2 focus:ring-lime-200 bg-yellow-200">
+    </div>
+
+    <div>
+        <label for="scientificName" class="mb-1 block text-sm font-semibold text-gray-700">Nom scientifique</label>
+        <input id="scientificName" name="scientificName" type="text" required placeholder="Ex: Lithops lesliei"
+            class="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-lime-600 focus:ring-2 focus:ring-lime-200 bg-yellow-200">
+    </div>
+
+    <div>
+        <label for="category" class="mb-1 block text-sm font-semibold text-gray-700">Catégorie</label>
+        <select id="category" name="category" required
+            class="w-full rounded-lg border border-gray-300 p-3 bg-yellow-200 outline-none focus:border-lime-600 bg-yellow-200">
+            <option value="Aromatique">Aromatique</option>
+            <option value="Plante d'intérieur">Plante d'intérieur</option>
+            <option value="Arbre fruitier">Arbre fruitier</option>
+            <option value="Succulente">Succulente</option>
+            <option value="Plante ornementale">Plante ornementale</option>
+        </select>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3">
+        <div>
+            <label for="exposition" class="mb-1 block text-sm font-semibold text-gray-700">Exposition</label>
+            <select id="exposition" name="exposition" required
+                class="w-full rounded-lg border border-gray-300 p-3 bg-yellow-200 outline-none focus:border-lime-600">
+                <option value="Plein soleil">Plein soleil</option>
+                <option value="Mi-ombre">Mi-ombre</option>
+                <option value="Lumière indirecte">Lumière indirecte</option>
+                <option value="Ombre">Ombre</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="watering" class="mb-1 block text-sm font-semibold text-gray-700">Arrosage</label>
+            <select id="watering" name="watering" required
+                class="w-full rounded-lg border border-gray-300 p-3 bg-yellow-200 outline-none focus:border-lime-600">
+                <option value="Faible">Faible</option>
+                <option value="Modéré">Modéré</option>
+                <option value="Fréquent">Fréquent</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3">
+        <div>
+            <label for="quantity" class="mb-1 block text-sm font-semibold text-gray-700">Quantité</label>
+            <input id="quantity" name="quantity" type="number" min="0" step="1" required placeholder="Ex: 38"
+                class="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-lime-600 focus:ring-2 focus:ring-lime-200 bg-yellow-200">
+        </div>
+
+        <div>
+            <label for="price" class="mb-1 block text-sm font-semibold text-gray-700">Prix (DH)</label>
+            <input id="price" name="price" type="number" min="0" step="1" required placeholder="Ex: 31"
+                class="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-lime-600 focus:ring-2 focus:ring-lime-200 bg-yellow-200">
+        </div>
+    </div>
+
+    <div>
+        <label for="image" class="mb-1 block text-sm font-semibold text-gray-700">Lien de l'image</label>
+        <input id="image" name="image" type="url" required placeholder="https://..."
+            class="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-lime-600 focus:ring-2 focus:ring-lime-200 bg-yellow-200">
+    </div>
+
+    <div class="flex gap-3 pt-3">
+        <button id="annuler" type="button"
+            class="w-1/2 rounded-lg border border-gray-300 py-3 font-semibold text-gray-700 hover:bg-gray-100">
+            Annuler
+        </button>
+        <button type="submit"
+            class="w-1/2 rounded-lg bg-lime-600 py-3 font-semibold text-white hover:bg-lime-700">
+            Ajouter
+        </button>
+    </div>
+</form>
+    </div>
+</div>
 
 </main>
 </body>
