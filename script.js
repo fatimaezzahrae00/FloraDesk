@@ -1,6 +1,6 @@
 import { getData ,requestCityWeather } from "./api.js";
 import {displayCartes} from "./ui.js"
-import { inpSearch ,filcat} from "./search.js"
+import { inpSearch ,filcat, sortPlants} from "./search.js"     
 displayCartes(await getData())
 let plants = []
 plants = await getData()
@@ -23,5 +23,5 @@ getTotalCategories(plants)
 displayCartes(plants)
 inpSearch(plants)
 filcat(plants)
+sortPlants(plants)                                            
 console.log(await requestCityWeather("safi"))
-

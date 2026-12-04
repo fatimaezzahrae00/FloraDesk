@@ -20,3 +20,20 @@ export function filcat(plants) {
           displayCartes(result1)
     })
 }
+export function sortPlants(plants) {
+    const sortSelect = document.getElementById('sortSelect')
+
+    sortSelect.addEventListener('change', (e) => {
+        const result = [...plants]   
+        const sort = e.target.value
+
+        if (sort === 'nom-az')  result.sort((a, b) => a.name.localeCompare(b.name))
+        if (sort === 'nom-za')  result.sort((a, b) => b.name.localeCompare(a.name))
+        if (sort === 'price-c') result.sort((a, b) => a.price - b.price)
+        if (sort === 'price-d') result.sort((a, b) => b.price - a.price)
+        if (sort === 'stock-c') result.sort((a, b) => a.quantity - b.quantity)
+        if (sort === 'stock-d') result.sort((a, b) => b.quantity - a.quantity)
+
+        displayCartes(result)
+    })
+}
