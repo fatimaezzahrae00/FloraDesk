@@ -39,7 +39,7 @@ export async function wheather() {
     const ville = searchVille.value.toLowerCase().trim();
 
     if (ville === "") {
-        // alert("Veuillez entrer une ville");
+        alert("Veuillez entrer une ville");
         return;
     }
 
