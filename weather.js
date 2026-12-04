@@ -28,40 +28,58 @@ const weatherCodeMap = {
     96: ["Thunderstorm With Slight Hail", "thunderstorm.png"],
     99: ["Thunderstorm With Heavy Hail", "thunderstorm.png"]
 };
+
 const searchVille = document.getElementById('searchVille');
 const searchbtn = document.getElementById('searchbtn');
-searchbtn.addEventListener("click" ,wheather);
-export async function wheather () {
+
+searchbtn.addEventListener("click", wheather);
+
+export async function wheather() {
+
     const ville = searchVille.value.toLowerCase().trim();
-    console.log(ville)
-    const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${ville}`;
-    const responseMeteo = await fetch (geoUrl);
-    const dataLg = await responseMeteo.json()
-    console.log(dataLg)
-     const dataLongitud = await response.json();
-    console.log(dataLongitud);
+
+    if (ville === "") {
+        alert("Veuillez entrer une ville");
+        return;
+    }
+
+    
+    const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(ville)}`;
+
+    const responseMeteo = await fetch(geoUrl);
+    const dataLongitud = await responseMeteo.json();
+
+    if (!dataLongitud.results || dataLongitud.results.length === 0) {
+        alert("Ville introuvable");
+        return;
+    }
 
     const latitude = dataLongitud.results[0].latitude;
     const longitude = dataLongitud.results[0].longitude;
     const country = dataLongitud.results[0].country;
     const name = dataLongitud.results[0].name;
 
-
-
+    // Récupérer la météo
     const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`;
-    const responeMeteo = await fetch(weatherUrl);
-    const dataMeteo = await responeMeteo.json();
-    console.log(dataMeteo);
+
+    const response = await fetch(weatherUrl);
+    const dataMeteo = await response.json();
 
     const temperature = dataMeteo.current_weather.temperature;
     const windSpeed = dataMeteo.current_weather.windspeed;
-    const weathercode= dataMeteo.current_weather.weathercode;
+    const weathercode = dataMeteo.current_weather.weathercode;
+
     const [weatherCondition, weatherImage] = weatherCodeMap[weathercode];
 
-    document.getElementById("villeName").innerText = `${name}, ${country}`;
-    document.getElementById("weather-image").src =`image/${weatherImage}`;
-    document.getElementById("temperature").innerText=`${temperature} °C` ;
-    document.getElementById("WeatherCondition").innerText=weatherCondition;
-    document.getElementById("wind-speed").innerText= `${windSpeed} km/h;`
-}
+    
+    document.getElementById("ville").innerText = `${name}, ${country}`;
 
+    document.getElementById("weather-image").src = `image/${weatherImage}`;
+
+    document.getElementById("temperature").innerText = `${temperature} °C`;
+
+    document.getElementById("WeatherCondition").innerText = weatherCondition;
+
+    document.getElementById("vent").innerText = `${windSpeed} km/h`;
+
+}
