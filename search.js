@@ -1,4 +1,5 @@
-import { displayCartes } from "./ui.js"
+import { displayCartes  } from "./ui.js"
+import { getTotalCategories } from "./script.js"
 
 export function inpSearch(plants) {
     const searchInput = document.getElementById('filterInput')

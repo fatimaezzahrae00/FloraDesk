@@ -1,11 +1,11 @@
-import { getData } from "./api.js";
+import { getData ,requestCityWeather } from "./api.js";
 import {displayCartes} from "./ui.js"
 import { inpSearch ,filcat} from "./search.js"
 displayCartes(await getData())
 let plants = []
 plants = await getData()
 getData()
-function getTotalCategories(plants){
+export function getTotalCategories(plants){
     let total = 0
     let totalValue = 0
     plants.forEach(element => {
@@ -23,3 +23,5 @@ getTotalCategories(plants)
 displayCartes(plants)
 inpSearch(plants)
 filcat(plants)
+console.log(await requestCityWeather("safi"))
+
