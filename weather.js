@@ -39,7 +39,7 @@ export async function wheather() {
     const ville = searchVille.value.toLowerCase().trim();
 
     if (ville === "") {
-        alert("Veuillez entrer une ville");
+        // alert("Veuillez entrer une ville");
         return;
     }
 
@@ -59,7 +59,7 @@ export async function wheather() {
     const country = dataLongitud.results[0].country;
     const name = dataLongitud.results[0].name;
 
-    // Récupérer la météo
+    
     const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`;
 
     const response = await fetch(weatherUrl);

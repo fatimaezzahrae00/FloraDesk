@@ -17,8 +17,8 @@ export function displayCartes(data) {
                 </div>
 
                 <div class="flex justify-between border-t border-gray-200 mt-4 pt-3">
-                    <button class ="border rounded bg-white hover:bg-red-800 p-2 w-25 text-black"> Supprimer  </button>
-                    <button class ="border rounded bg-green-600 p-2 w-25 text-white"> Modifier  </button>
+                    <button id="btn-delete" data-id="${card.id}" class ="border rounded bg-white hover:bg-red-800 p-2 w-25 text-black"> Supprimer  </button>
+                    <button id="btn-edit" data-id="${card.id}" class ="border rounded bg-green-600 p-2 w-25 text-white"> Modifier  </button>
                     <p class="font-bold">${card.price} DH</p>
                 </div>
             </div>
@@ -28,14 +28,3 @@ export function displayCartes(data) {
  document.getElementById('nombre-plantes').textContent = `${data.length} plantes`
      
 }
-const hidden = document.getElementById('addChannel')
-const form = document.getElementById('form')
-    hidden.addEventListener('click',()=>{
-        form.classList.add('flex')
-        form.classList.remove('hidden')
-        })
-        const closeForm = () => {
-    form.classList.add('hidden')
-    form.classList.remove('flex')
-}
-document.getElementById('annuler').addEventListener('click', closeForm)

@@ -2,6 +2,7 @@ import { getData } from "./api.js";
 import {displayCartes} from "./ui.js"
 import { inpSearch ,filcat, sortPlants} from "./search.js"  
 import {wheather} from "./weather.js"
+import { validateForm } from "./validation.js";
 const ajouterr=document.getElementById('ajouterr')   ;
 displayCartes(await getData())
 let plants = []
@@ -27,33 +28,56 @@ inpSearch(plants)
 filcat(plants)
 sortPlants(plants)   
 wheather()                                         
-// console.log(await requestCityWeather("safi"))
-// requestCityWeather()
-const name=document.getElementById('name')
-const scientific=document.getElementById('scientificName')
-const category=document.getElementById('category')
-const quantity=document.getElementById('quantity')
-const price=document.getElementById('price')
-const image=document.getElementById('image')
-const exposition=document.getElementById('exposition')
-const atering=document.getElementById('watering');
 
-ajouterr.addEventListener('click' ,()=>{
-    const valeurs = {
-                    id: Date.now(),
-                    name: name.value.trim(),
-                    scientificName: scientific.value,
-                    category: category.value,
-                    quantity: Number(quantity.value),
-                    price: Number(price.value),
-                    image: image.value,
-                    exposition: exposition.value,
-                    watering: atering.value
-                }
-                plants.push(valeurs);
-               displayCartes(plants)
-               getTotalCategories(plants)
+let form=document.querySelector('form')
 
-                document.querySelector('form').reset();
-                modal.classList.add('hidden');
-} )
+
+form.addEventListener("submit", (e) => {             
+    e.preventDefault()
+    if (!(validateForm(form))) return
+
+    const plant = {}
+    for (let item of form.elements) {
+        if (!item.name) continue
+        plant[item.name] = item.value
+    }
+
+    plant.quantity = Number(plant.quantity)          
+    plant.price = Number(plant.price)                
+
+    plants.push(plant)
+    displayCartes(plants)
+    getTotalCategories(plants)
+
+    form.reset()                                     
+    closeForm()                                     
+})
+
+
+const liste_plantes = document.querySelector('#liste-plantes');
+liste_plantes.addEventListener('click', (e) => {
+    const btn = e.target.closest('#btn-delete');
+    let art=e.target.closest("article")
+    const btn_edit = e.target.closest('#btn-edit');
+    if (btn){
+
+        if (!confirm("Tu es sûr de vouloir supprimer la plante ?")) return;
+    
+        const id = btn.dataset.id;
+        const index = plants.findIndex(plant => String(plant.id) === id);
+    
+        if (index !== -1) {
+            plants.splice(index, 1);
+            displayCartes(plants);
+            getTotalCategories(plants);
+        }
+    }
+    if (btn_edit){
+        showPop()
+    }
+
+
+});
+function showPop(){
+    form.classList.remove('hidden')
+}
