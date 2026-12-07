@@ -28,3 +28,14 @@ export function displayCartes(data) {
  document.getElementById('nombre-plantes').textContent = `${data.length} plantes`
      
 }
+const hidden = document.getElementById('addChannel')
+const form = document.getElementById('form')
+hidden.addEventListener('click',()=>{
+        
+        form.classList.remove('hidden')
+        })
+const closeForm = () => {
+    form.classList.add('hidden')
+    
+}
+document.getElementById('annuler').addEventListener('click', closeForm)
